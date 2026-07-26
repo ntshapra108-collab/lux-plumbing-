@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lux Plumbing | Professional Plumbing Services in Ahmedabad</title>
+    <meta name="description" content="Lux Plumbing provides professional plumbing services in Ahmedabad including bathroom fitting, leak repair, toilet installation, drain cleaning, and emergency plumbing. Rated 4.8 stars on Google." />
+    <link rel="canonical" href="https://luxplumbing.in/" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ── custom overrides & animations ── */
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* gradient text */
+        .text-gradient {
+            background: linear-gradient(135deg, #06B6D4, #0EA5E9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* btn ripple */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        .btn-ripple:hover::after {
+            opacity: 1;
+        }
+
+        /* card hover lift */
+        .card-lift {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* image zoom */
+        .img-zoom {
+            overflow: hidden;
+            border-radius: inherit;
+        }
+        .img-zoom img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .img-zoom:hover img {
+            transform: scale(1.06);
+        }
+
+        /* fade-in on scroll (reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* floating hero badge */
+        .float-badge {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* animated counter (simple) */
+        .counter {
+            display: inline-block;
+        }
+
+        /* connecting timeline */
+        .timeline-line {
+            position: relative;
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 2.25rem;
+            left: 50%;
+            width: 2px;
+            height: calc(100% - 2.25rem);
+            background: linear-gradient(to bottom, #06B6D4, #0EA5E9);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 1.25rem;
+                top: 2rem;
+                height: calc(100% - 2rem);
+            }
+        }
+
+        /* lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: pointer;
+        }
+        .lightbox-overlay.active {
+            display: flex;
+        }
+        .lightbox-overlay img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 1.5rem;
+            box-shadow: 0 50px 80px -20px rgba(0, 0, 0, 0.8);
+            object-fit: contain;
+            animation: zoomIn 0.35s ease;
+        }
+        @keyframes zoomIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10000;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        /* mobile call button */
+        .mobile-call-btn {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 999;
+            background: linear-gradient(135deg, #059669, #10B981);
+            color: #fff;
+            padding: 0.85rem 1.6rem;
+            border-radius: 9999px;
+            box-shadow: 0 12px 40px -8px rgba(5, 150, 105, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: pulse-ring 2s infinite;
+        }
+        .mobile-call-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 16px 48px -8px rgba(5, 150, 105, 0.6);
+        }
+        @keyframes pulse-ring {
+            0%,
+            100% {
+                box-shadow: 0 12px 40px -8px rgba(5, 150, 105, 0.5);
+            }
+            50% {
+                box-shadow: 0 12px 56px -4px rgba(5, 150, 105, 0.7);
+            }
+        }
+        @media (min-width: 768px) {
+            .mobile-call-btn {
+                display: none !important;
+            }
+        }
+
+        /* sticky header */
+        .sticky-header {
+            transition: all 0.3s ease;
+        }
+        .sticky-header.scrolled {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        /* gallery grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        .gallery-grid .gallery-item {
+            border-radius: 1.25rem;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1/1;
+            background: #e2e8f0;
+        }
+        .gallery-grid .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-grid .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-grid .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.7) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-grid .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        .gallery-grid .gallery-item .overlay span {
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* map container */
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            border-radius: 1.25rem;
+            border: 0;
+        }
+
+        /* scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06B6D4;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+
+        /* review star color */
+        .star-gold {
+            color: #f59e0b;
+        }
+
+        /* nav link underline */
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #06B6D4;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            color: #06B6D4;
+        }
+
+        /* responsive hamburger */
+        .mobile-menu {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .mobile-menu.open {
+            max-height: 600px;
+            opacity: 1;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        /* service icon circle */
+        .service-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            background: rgba(6, 182, 212, 0.12);
+            color: #06B6D4;
+            transition: all 0.4s ease;
+            margin: 0 auto 1rem auto;
+        }
+        .service-card:hover .service-icon {
+            background: #06B6D4;
+            color: #fff;
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        /* process step circle */
+        .step-circle {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #06B6D4, #0EA5E9);
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+        .step-item:hover .step-circle {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.5);
+        }
+
+        /* loading spinner (minimal) */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader .spinner {
+            width: 3.5rem;
+            height: 3.5rem;
+            border: 4px solid rgba(255, 255, 255, 0.08);
+            border-top-color: #06B6D4;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADER ===== -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();">
+            <i class="fas fa-times"></i>
+        </div>
+        <img id="lightbox-img" src="" alt="Gallery enlarged" />
+    </div>
+
+    <!-- ===== STICKY HEADER ===== -->
+    <header class="sticky-header fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100/50 transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-[#0F172A]">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-500 flex items-center justify-center text-white text-sm shadow-md shadow-cyan-500/25">
+                        <i class="fas fa-wrench"></i>
+                    </span>
+                    <span>Lux <span class="text-cyan-600">Plumbing</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#reviews" class="nav-link">Reviews</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Right: phone + CTA -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+917859802945" class="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-cyan-600 text-xs"></i>
+                        +91 78598 02945
+                    </a>
+                    <a href="tel:+917859802945" class="btn-ripple px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-sky-500 shadow-md shadow-cyan-500/25 hover:shadow-lg hover:shadow-cyan-500/35 transition-all duration-300">
+                        Get Free Quote
+                    </a>
+                </div>
+
+                <!-- Mobile hamburger -->
+                <button class="md:hidden text-2xl text-slate-700 focus:outline-none" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile menu -->
+            <div class="mobile-menu md:hidden bg-white/95 backdrop-blur-md rounded-2xl shadow-xl mb-3 overflow-hidden" id="mobileMenu">
+                <div class="flex flex-col gap-1 px-2 py-1">
+                    <a href="#services" class="nav-link px-4 py-2.5 rounded-xl hover:bg-sky-50 transition-colors">Services</a>
+                    <a href="#about" class="nav-link px-4 py-2.5 rounded-xl hover:bg-sky-50 transition-colors">About</a>
+                    <a href="#reviews" class="nav-link px-4 py-2.5 rounded-xl hover:bg-sky-50 transition-colors">Reviews</a>
+                    <a href="#gallery" class="nav-link px-4 py-2.5 rounded-xl hover:bg-sky-50 transition-colors">Gallery</a>
+                    <a href="#contact" class="nav-link px-4 py-2.5 rounded-xl hover:bg-sky-50 transition-colors">Contact</a>
+                    <div class="border-t border-gray-100 my-2"></div>
+                    <a href="tel:+917859802945" class="px-4 py-2.5 rounded-xl font-semibold text-cyan-700 flex items-center gap-2">
+                        <i class="fas fa-phone-alt"></i> +91 78598 02945
+                    </a>
+                    <a href="tel:+917859802945" class="btn-ripple mt-1 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-sky-500 text-center shadow-md shadow-cyan-500/20">
+                        Get Free Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="pt-24 md:pt-28 lg:pt-32 pb-12 md:pb-16 lg:pb-20 bg-gradient-to-br from-[#F0F9FF] via-white to-[#F0F9FF] relative overflow-hidden">
+        <!-- decorative blob -->
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-cyan-200/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-sky-200/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+                <!-- Left -->
+                <div class="space-y-6">
+                    <!-- badge -->
+                    <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-gray-200/60 rounded-full px-4 py-1.5 text-sm font-medium text-slate-700 shadow-sm float-badge">
+                        <span class="flex gap-0.5 text-amber-400 text-xs">⭐⭐⭐⭐⭐</span>
+                        <span class="mx-1 text-slate-300">|</span>
+                        <span>Rated Plumbing Service in Ahmedabad</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-[#0F172A]">
+                        Professional Plumbing <br class="hidden sm:block" />
+                        <span class="text-gradient">Solutions You Can Trust</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 max-w-lg leading-relaxed">
+                        Serving homes and businesses across Ahmedabad with fast response times, quality workmanship, affordable pricing, and reliable plumbing solutions.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="tel:+917859802945" class="btn-ripple px-7 py-3.5 rounded-full text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 transition-all duration-300 flex items-center gap-2">
+                            <i class="fas fa-phone-alt"></i> Call Now
+                        </a>
+                        <a href="tel:+917859802945" class="btn-ripple px-7 py-3.5 rounded-full text-base font-semibold text-cyan-700 bg-white border-2 border-cyan-200 hover:border-cyan-400 hover:bg-cyan-50 transition-all duration-300 flex items-center gap-2 shadow-sm">
+                            <i class="fas fa-pen-fancy"></i> Get Free Quote
+                        </a>
+                    </div>
+
+                    <!-- feature badges -->
+                    <div class="flex flex-wrap items-center gap-4 pt-3 text-sm font-medium text-slate-700">
+                        <span class="flex items-center gap-1.5"><i class="fas fa-star text-amber-400"></i> 4.8 Google Rating</span>
+                        <span class="w-px h-5 bg-slate-300 hidden sm:block"></span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-bolt text-cyan-500"></i> Fast Response</span>
+                        <span class="w-px h-5 bg-slate-300 hidden sm:block"></span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-user-check text-emerald-500"></i> Trusted Local Experts</span>
+                        <span class="w-px h-5 bg-slate-300 hidden sm:block"></span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-heart text-rose-400"></i> 37 Happy Reviews</span>
+                    </div>
+                </div>
+
+                <!-- Right -->
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-md lg:max-w-none aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-cyan-500/10 img-zoom">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&h=600&fit=crop&crop=center" alt="Professional plumber working" class="w-full h-full object-cover" loading="lazy" />
+                        <!-- floating card -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto glass rounded-2xl px-5 py-3.5 shadow-xl border border-white/20 max-w-xs backdrop-blur-md">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500 text-lg">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-white">Licensed &amp; Experienced</p>
+                                    <p class="text-xs text-white/70">Professionals</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="py-16 md:py-20 lg:py-24 bg-[#0F172A] text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent"></div>
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block text-cyan-400 font-semibold text-sm tracking-widest uppercase mb-3"><i class="fas fa-wrench mr-2"></i> Our Services</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold">Complete <span class="text-gradient">Plumbing Services</span></h2>
+                <p class="mt-4 text-slate-300 text-lg">From emergency repairs to full installations — we handle it all with precision and care.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <!-- 1 -->
+                <div class="service-card card-lift bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:bg-white/10 hover:border-cyan-500/30 reveal">
+                    <div class="service-icon mx-auto"><i class="fas fa-bath"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Bathroom Plumbing</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Complete bathroom fitting, faucet installation, shower systems &amp; more.</p>
+                    <a href="tel:+917859802945" class="mt-4 inline-block text-cyan-400 font-semibold text-sm hover:text-cyan-300 transition-colors">Learn More →</a>
+                </div>
+                <!-- 2 -->
+                <div class="service-card card-lift bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:bg-white/10 hover:border-cyan-500/30 reveal">
+                    <div class="service-icon mx-auto"><i class="fas fa-droplet"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Pipe Leak Repair</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Fast leak detection and repair for residential &amp; commercial properties.</p>
+                    <a href="tel:+917859802945" class="mt-4 inline-block text-cyan-400 font-semibold text-sm hover:text-cyan-300 transition-colors">Learn More →</a>
+                </div>
+                <!-- 3 -->
+                <div class="service-card card-lift bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:bg-white/10 hover:border-cyan-500/30 reveal">
+                    <div class="service-icon mx-auto"><i class="fas fa-broom"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Drain Cleaning</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Professional drain unclogging and cleaning to keep your pipes flowing.</p>
+                    <a href="tel:+917859802945" class="mt-4 inline-block text-cyan-400 font-semibold text-sm hover:text-cyan-300 transition-colors">Learn More →</a>
+                </div>
+                <!-- 4 -->
+                <div class="service-card card-lift bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center transition-all duration-300 hover:bg-white/10 hover:border-cyan-500/30 reveal">
+                    <div class="service-icon mx-auto"><i class="fas fa-toilet"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Toilet &amp; Basin Install</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Installation and replacement of toilets, wash basins, and sanitaryware.</p>
+                    <a href="tel:+917859802945" class="mt-4 inline-block text-cyan-400 font-semibold text-sm hover:text-cyan-300 transition-colors">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section id="about" class="py-16 md:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left: image -->
+                <div class="order-2 lg:order-1 reveal">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl shadow-slate-200 img-zoom">
+                        <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=700&h=500&fit=crop&crop=center" alt="Plumber working" class="w-full h-80 lg:h-96 object-cover" loading="lazy" />
+                    </div>
+                </div>
+                <!-- Right: content -->
+                <div class="order-1 lg:order-2 space-y-6 reveal">
+                    <span class="inline-block text-cyan-600 font-semibold text-sm tracking-widest uppercase"><i class="fas fa-check-circle mr-2"></i> Why Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">Why Hundreds of Customers Trust <span class="text-gradient">Lux Plumbing</span></h2>
+                    <ul class="space-y-3.5 text-base text-slate-700">
+                        <li class="flex items-start gap-3"><span class="text-emerald-500 text-lg mt-0.5"><i class="fas fa-check-circle"></i></span> <span><strong class="text-[#0F172A]">Affordable Pricing</strong> — Transparent quotes with no hidden fees.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-500 text-lg mt-0.5"><i class="fas fa-check-circle"></i></span> <span><strong class="text-[#0F172A]">Experienced Team</strong> — Skilled professionals with years of hands-on expertise.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-500 text-lg mt-0.5"><i class="fas fa-check-circle"></i></span> <span><strong class="text-[#0F172A]">Quality Materials</strong> — We use only the best fittings and pipes.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-500 text-lg mt-0.5"><i class="fas fa-check-circle"></i></span> <span><strong class="text-[#0F172A]">Fast Service</strong> — Same-day response and emergency support.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-500 text-lg mt-0.5"><i class="fas fa-check-circle"></i></span> <span><strong class="text-[#0F172A]">Honest Work</strong> — Integrity and transparency in every job.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-emerald-500 text-lg mt-0.5"><i class="fas fa-check-circle"></i></span> <span><strong class="text-[#0F172A]">Customer Satisfaction</strong> — 4.8 stars from 37 happy customers.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROCESS SECTION ===== -->
+    <section class="py-16 md:py-20 lg:py-24 bg-[#F0F9FF] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMwNkI2RDQiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-40 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block text-cyan-600 font-semibold text-sm tracking-widest uppercase mb-3"><i class="fas fa-route mr-2"></i> Our Process</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A]">How Our <span class="text-gradient">Service Works</span></h2>
+            </div>
+
+            <div class="timeline-line relative grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 max-w-5xl mx-auto">
+                <!-- step 1 -->
+                <div class="step-item flex flex-col items-center text-center relative z-10 reveal">
+                    <div class="step-circle">1</div>
+                    <h4 class="mt-4 font-bold text-[#0F172A] text-lg">Call Us</h4>
+                    <p class="text-sm text-slate-600 mt-1">Reach out via phone or quote request.</p>
+                </div>
+                <!-- step 2 -->
+                <div class="step-item flex flex-col items-center text-center relative z-10 reveal">
+                    <div class="step-circle">2</div>
+                    <h4 class="mt-4 font-bold text-[#0F172A] text-lg">Inspection</h4>
+                    <p class="text-sm text-slate-600 mt-1">We assess the issue thoroughly.</p>
+                </div>
+                <!-- step 3 -->
+                <div class="step-item flex flex-col items-center text-center relative z-10 reveal">
+                    <div class="step-circle">3</div>
+                    <h4 class="mt-4 font-bold text-[#0F172A] text-lg">Plumbing Repair</h4>
+                    <p class="text-sm text-slate-600 mt-1">Professional fix with quality parts.</p>
+                </div>
+                <!-- step 4 -->
+                <div class="step-item flex flex-col items-center text-center relative z-10 reveal">
+                    <div class="step-circle">4</div>
+                    <h4 class="mt-4 font-bold text-[#0F172A] text-lg">Job Completed</h4>
+                    <p class="text-sm text-slate-600 mt-1">We clean up and ensure your satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GOOGLE REVIEWS ===== -->
+    <section id="reviews" class="py-16 md:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block text-cyan-600 font-semibold text-sm tracking-widest uppercase mb-3"><i class="fas fa-star mr-2"></i> Testimonials</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A]">Trusted by Customers Across <span class="text-gradient">Ahmedabad</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- review 1 -->
+                <div class="card-lift bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl reveal">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-2">⭐⭐⭐⭐⭐</div>
+                    <p class="text-slate-700 text-base leading-relaxed italic">"Brother's work is good. Time is ripe. Nature is good."</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-100 to-sky-100 flex items-center justify-center text-cyan-700 font-bold text-sm">SD</div>
+                        <div><p class="font-bold text-[#0F172A] text-sm">Sanjay Dudakhiya</p><p class="text-xs text-slate-400">★★★★★</p></div>
+                    </div>
+                </div>
+                <!-- review 2 -->
+                <div class="card-lift bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-xl reveal">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-2">⭐⭐⭐⭐⭐</div>
+                    <p class="text-slate-700 text-base leading-relaxed italic">"Good work 👍"</p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-100 to-teal-100 flex items-center justify-center text-emerald-700 font-bold text-sm">PB</div>
+                        <div><p class="font-bold text-[#0F172A] text-sm">Prakash Bhavsar</p><p class="text-xs text-slate-400">★★★★★</p></div>
+                    </div>
+                </div>
+                <!-- rating card -->
+                <div class="card-lift bg-gradient-to-br from-[#0F172A] to-[#1E293B] rounded-2xl p-6 shadow-xl text-white flex flex-col items-center justify-center text-center reveal">
+                    <div class="flex items-center gap-1 text-amber-400 text-2xl mb-2">⭐⭐⭐⭐⭐</div>
+                    <p class="text-5xl font-extrabold text-white">4.8</p>
+                    <p class="text-lg font-medium text-slate-300">/ 5.0</p>
+                    <div class="mt-3 px-4 py-1.5 bg-white/10 rounded-full text-sm text-slate-200 border border-white/10">Based on 37 Google Reviews</div>
+                    <div class="mt-4 flex items-center gap-2 text-sm text-slate-300"><i class="fab fa-google text-cyan-400"></i> Google Reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WORK GALLERY ===== -->
+    <section id="gallery" class="py-16 md:py-20 lg:py-24 bg-[#F0F9FF]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block text-cyan-600 font-semibold text-sm tracking-widest uppercase mb-3"><i class="fas fa-images mr-2"></i> Our Work</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A]">Project <span class="text-gradient">Gallery</span></h2>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- each item: on click opens lightbox -->
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=400&h=400&fit=crop&crop=center" alt="Bathroom Installation" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Bathroom Installation</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=400&h=400&fit=crop&crop=center" alt="Western Toilet Installation" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Western Toilet Installation</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&h=400&fit=crop&crop=center" alt="Wash Basin" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Wash Basin</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=400&fit=crop&crop=center" alt="Pipe Fittings" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Pipe Fittings</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&h=400&fit=crop&crop=center" alt="Kitchen Plumbing" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Kitchen Plumbing</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop&crop=center" alt="Modern Bathroom" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Modern Bathroom</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=400&fit=crop&crop=center" alt="Plumbing Repair" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Plumbing Repair</span></div>
+                </div>
+                <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img').src)">
+                    <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=400&h=400&fit=crop&crop=center" alt="Pipe Installation" loading="lazy" />
+                    <div class="overlay"><span><i class="fas fa-expand mr-2"></i> Pipe Installation</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION BANNER ===== -->
+    <section class="py-16 md:py-20 lg:py-24 bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMwNkI2RDQiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-30 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="reveal">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">Need a Reliable Plumber?</h2>
+                <p class="text-xl text-slate-300 mt-3 mb-8">We're Just One Call Away.</p>
+                <a href="tel:+917859802945" class="btn-ripple inline-flex items-center gap-3 px-10 py-4 rounded-full text-lg font-bold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-2xl shadow-emerald-500/40 hover:shadow-emerald-500/60 transition-all duration-300">
+                    <i class="fas fa-phone-alt"></i> Call +91 78598 02945
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="py-16 md:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block text-cyan-600 font-semibold text-sm tracking-widest uppercase mb-3"><i class="fas fa-map-pin mr-2"></i> Contact</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A]">Get in <span class="text-gradient">Touch</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+                <!-- map -->
+                <div class="map-container rounded-2xl overflow-hidden shadow-xl shadow-slate-200 h-72 lg:h-auto reveal">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.0123456789!2d72.54321!3d23.04321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDAyJzM1LjYiTiA3MsKwMzInMzUuNiJF!5e0!3m2!1sen!2sin!4v1700000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <!-- info -->
+                <div class="bg-[#F0F9FF] rounded-2xl p-6 md:p-8 shadow-md flex flex-col justify-between reveal">
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-500 flex items-center justify-center text-white text-sm"><i class="fas fa-wrench"></i></span>
+                            Lux Plumbing
+                        </h3>
+                        <div class="mt-5 space-y-4 text-slate-700">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-map-marker-alt text-cyan-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-[#0F172A]">Address</p>
+                                    <p class="text-sm leading-relaxed">205, CHANAKYA APARTMENT,<br />New Gota, Ahmedabad,<br />Gujarat 382481, India</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-phone-alt text-cyan-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-[#0F172A]">Phone</p>
+                                    <a href="tel:+917859802945" class="text-sm text-cyan-700 hover:text-cyan-900 transition-colors">+91 78598 02945</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-code text-cyan-600 text-lg mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold text-[#0F172A]">Google Plus Code</p>
+                                    <p class="text-sm">4G2V+9V Ahmedabad, Gujarat, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-slate-200/60">
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=205+CHANAKYA+APARTMENT+New+Gota+Ahmedabad+Gujarat+382481" target="_blank" rel="noopener" class="btn-ripple px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] transition-all duration-300 flex items-center gap-2 shadow-md">
+                            <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                        <a href="tel:+917859802945" class="btn-ripple px-5 py-2.5 rounded-full text-sm font-semibold text-cyan-700 bg-white border border-cyan-200 hover:bg-cyan-50 transition-all duration-300 flex items-center gap-2 shadow-sm">
+                            <i class="fas fa-phone-alt"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-[#0F172A] text-white pt-12 pb-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <!-- brand -->
+                <div>
+                    <a href="#" class="flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
+                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-500 flex items-center justify-center text-white text-sm shadow-md shadow-cyan-500/25">
+                            <i class="fas fa-wrench"></i>
+                        </span>
+                        <span>Lux <span class="text-cyan-400">Plumbing</span></span>
+                    </a>
+                    <p class="mt-3 text-sm text-slate-400 leading-relaxed max-w-xs">Professional plumbing services in Ahmedabad with fast response, quality workmanship, and affordable pricing.</p>
+                    <div class="flex gap-3 mt-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-cyan-500/20 transition-colors flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-cyan-500/20 transition-colors flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-cyan-500/20 transition-colors flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <!-- quick links -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="text-slate-400 hover:text-cyan-400 transition-colors">Services</a></li>
+                        <li><a href="#about" class="text-slate-400 hover:text-cyan-400 transition-colors">About</a></li>
+                        <li><a href="#gallery" class="text-slate-400 hover:text-cyan-400 transition-colors">Gallery</a></li>
+                        <li><a href="#reviews" class="text-slate-400 hover:text-cyan-400 transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-cyan-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <!-- phone -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">Phone</h4>
+                    <a href="tel:+917859802945" class="text-lg font-semibold text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-2">
+                        <i class="fas fa-phone-alt text-sm"></i> +91 78598 02945
+                    </a>
+                    <p class="text-sm text-slate-400 mt-1">Available 24/7 for emergencies</p>
+                </div>
+                <!-- address -->
+                <div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">Address</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">205, CHANAKYA APARTMENT,<br />New Gota, Ahmedabad,<br />Gujarat 382481, India</p>
+                </div>
+            </div>
+            <div class="text-center text-sm text-slate-500 pt-6">
+                © 2026 Lux Plumbing. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MOBILE STICKY CALL BUTTON ===== -->
+    <a href="tel:+917859802945" class="mobile-call-btn" aria-label="Call Lux Plumbing">
+        <i class="fas fa-phone-alt"></i> Call Now
+        <span class="text-xs font-normal opacity-80">+91 78598 02945</span>
+    </a>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- LOADER ----
+            window.addEventListener('load', function() {
+                const loader = document.getElementById('loader');
+                setTimeout(function() {
+                    loader.classList.add('hidden');
+                }, 400);
+            });
+
+            // ---- HEADER SCROLL EFFECT ----
+            const header = document.getElementById('header');
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const current = window.pageYOffset || document.documentElement.scrollTop;
+                if (current > 20) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                lastScroll = current;
+            });
+
+            // ---- MOBILE MENU TOGGLE ----
+            const toggle = document.getElementById('menuToggle');
+            const menu = document.getElementById('mobileMenu');
+            toggle.addEventListener('click', function() {
+                menu.classList.toggle('open');
+                const icon = toggle.querySelector('i');
+                if (menu.classList.contains('open')) {
+                    icon.className = 'fas fa-times';
+                } else {
+                    icon.className = 'fas fa-bars';
+                }
+            });
+            // close menu on link click
+            document.querySelectorAll('#mobileMenu a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    menu.classList.remove('open');
+                    toggle.querySelector('i').className = 'fas fa-bars';
+                });
+            });
+
+            // ---- SCROLL REVEAL (IntersectionObserver) ----
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // optional: unobserve after reveal
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+            reveals.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // ---- LIGHTBOX ----
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+
+            window.openLightbox = function(src) {
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeLightbox = function() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+                // small delay to avoid flash
+                setTimeout(function() {
+                    if (!lightbox.classList.contains('active')) {
+                        lightboxImg.src = '';
+                    }
+                }, 300);
+            };
+
+            // close on escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeLightbox();
+            });
+
+            // ---- BUTTON RIPPLE (mousemove) ----
+            document.querySelectorAll('.btn-ripple').forEach(function(btn) {
+                btn.addEventListener('mousemove', function(e) {
+                    const rect = btn.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    btn.style.setProperty('--x', x + '%');
+                    btn.style.setProperty('--y', y + '%');
+                });
+            });
+
+            // ---- ANIMATED COUNTER (for stats, if any) ----
+            // not needed for static content, but we keep for extensibility
+
+            console.log('🚰 Lux Plumbing — premium landing page loaded.');
+        })();
+    </script>
+
+</body>
+</html>
